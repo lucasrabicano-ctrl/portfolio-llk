@@ -1,10 +1,6 @@
 (() => {
-    const hero = document.querySelector('.home-hero');
-    const mark = hero?.querySelector('.home-mark');
-    if (!hero || !mark) return;
 
     const motion = matchMedia('(prefers-reduced-motion: no-preference)');
-    const pointer = matchMedia('(hover: hover) and (pointer: fine)');
     const desktop = matchMedia('(min-width: 850px)');
     const ease = 'cubic-bezier(.22,1,.36,1)';
     const seen = new WeakSet();
@@ -16,46 +12,6 @@
         if (!motion.matches) return;
         const controller = new AbortController();
         const listen = { signal: controller.signal, passive: true };
-        let frame = 0;
-        let pointerX = 0;
-        let pointerY = 0;
-        let heroHeight = hero.offsetHeight;
-        let lastProgress = -1;
-
-        const draw = () => {
-            frame = 0;
-            const progress = Math.min(1, Math.max(0, window.scrollY) / Math.max(heroHeight, 1));
-            lastProgress = progress;
-            mark.style.setProperty('--star-x', pointerX + 'px');
-            mark.style.setProperty('--star-y', pointerY + 'px');
-            mark.style.setProperty('--star-scroll', progress * 24 + 'px');
-            mark.style.setProperty('--star-angle', progress * 10 + pointerX * .32 + 'deg');
-        };
-        const schedule = () => {
-            if (!frame) frame = requestAnimationFrame(draw);
-        };
-        if (desktop.matches) {
-            window.addEventListener('scroll', () => {
-                if (lastProgress !== 1 || window.scrollY < heroHeight) schedule();
-            }, listen);
-            window.addEventListener('resize', () => {
-                heroHeight = hero.offsetHeight;
-                schedule();
-            }, listen);
-            if (pointer.matches) {
-                hero.addEventListener('pointermove', event => {
-                    if (event.pointerType !== 'mouse' && event.pointerType !== 'pen') return;
-                    pointerX = (event.clientX / innerWidth - .5) * 30;
-                    pointerY = (event.clientY / innerHeight - .5) * 22;
-                    schedule();
-                }, listen);
-                hero.addEventListener('pointerleave', () => {
-                    pointerX = pointerY = 0;
-                    schedule();
-                }, listen);
-            }
-            schedule();
-        }
 
         const observer = 'IntersectionObserver' in window && 'animate' in Element.prototype
             ? new IntersectionObserver(entries => {
@@ -86,12 +42,10 @@
         cleanup = () => {
             controller.abort();
             observer?.disconnect();
-            cancelAnimationFrame(frame);
             for (const animation of reveals.values()) animation.cancel();
             reveals.clear();
-            for (const name of ['--star-x', '--star-y', '--star-scroll', '--star-angle']) mark.style.removeProperty(name);
         };
     }
-    for (const query of [motion, pointer, desktop]) query.addEventListener('change', configure);
+    for (const query of [motion, desktop]) query.addEventListener('change', configure);
     configure();
 })();

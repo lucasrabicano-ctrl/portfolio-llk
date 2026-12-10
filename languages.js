@@ -572,6 +572,12 @@
         "Respostas e progresso": "Answers and progress",
         "O servidor registra as respostas e corrige questões com gabarito. A plataforma separa a nota objetiva do progresso, que indica quais etapas da aula já foram feitas.": "The server records answers and grades questions with an answer key. The platform tracks scores separately from progress, which shows the lesson steps already completed."
     });
+    Object.assign(english, {
+        "Portfólio de projetos": "Project portfolio",
+        "Trabalho com tráfego pago e construo os sistemas por trás das campanhas: CRMs, plataformas e ferramentas de IA.": "I run paid campaigns and build the systems behind them: CRMs, platforms, and AI tools.",
+        "Seleção de projetos": "Selected work",
+        "Explore na rolagem": "Scroll to explore"
+    });
     const isEnglish = new URLSearchParams(window.location.search).get('lang') === 'en';
     const language = isEnglish ? 'en' : 'pt';
     document.querySelectorAll('[data-language]').forEach(link => {
