@@ -42,6 +42,11 @@
 .work-card { min-width: 0; overflow: hidden; display: flex; flex-direction: column; border: 1px solid var(--line); border-radius: .75rem; background: var(--surface); transition: border-color .18s; }
 .work-card:hover,.work-card:focus-within { border-color: #696970; }
 .work-image { display: block; width: 100%; height: auto; aspect-ratio: 16/10; object-fit: cover; background: #202026; border-bottom: 1px solid var(--line); }
+.work-preview { position: relative; }
+.work-play { position: absolute; top: .85rem; left: .85rem; display: inline-flex; align-items: center; gap: .55rem; min-height: 2.75rem; padding: .5rem .9rem; border: 1px solid #ffffff52; border-radius: 2rem; background: #09090bc9; color: #fff; font-size: .8rem; font-weight: 600; transition: background .18s, color .18s; }
+.work-play:hover,.work-play:focus-visible { color: #09090b; background: #fff; }
+.work-preview video { position: absolute; inset: 0; width: 100%; height: 100%; }
+.home .work-preview video:focus-visible { outline-offset: -3px; }
 .work-feature .work-image { object-fit: contain; aspect-ratio: 16/9; background: #eef0f5; }
 .work-fit .work-image { aspect-ratio: 16/10; background: var(--surface); }
 .work-copy { flex: 1; display: flex; flex-direction: column; align-items: flex-start; padding: clamp(1rem,2.5vw,1.6rem); }

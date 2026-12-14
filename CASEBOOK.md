@@ -51,6 +51,12 @@ Este registro distingue experiência informada pelo autor, artefatos públicos e
 - Evidência: `https://goldenbrasil.com.br/novo/` e captura da página inicial no portfólio.
 - Limite: sem métricas de uso ou conversão informadas.
 
+### ZEROVCX
+- Objetivo: reunir os ensaios fotográficos e os videoclipes de Victor Santos em um portfólio que passa do filme de abertura à galeria conforme a página rola.
+- Atuação: galeria em React e TypeScript, rolagem com Lenis, inclinação das capas com o cursor e abertura das fotos com a Web Animations API. A descrição foi conferida no código do projeto.
+- Evidência: `https://zerovcx.vercel.app/`, captura da abertura e prévia da rolagem em `portfolio-assets/videos/zerovcx-scroll.mp4`.
+- Escopo: os 12 ensaios correspondem ao catálogo na data da captura. A prévia mostra a transição a partir da capa estática do filme, sem reproduzir o videoclipe.
+
 ### Guímel Roeher
 - Problema apresentado: mostrar trabalhos e serviços de um editor de vídeo e videomaker de Balneário Camboriú.
 - Atuação: desenvolvimento do portfólio pelo autor.

@@ -32,6 +32,27 @@
         const link = event.target.closest('a[href^="#"]');
         if (link) reveal(link.hash);
     });
+    document.querySelectorAll('.work-preview').forEach(preview => {
+        const play = preview.querySelector('.work-play');
+        const video = preview.querySelector('video');
+        if (!video.canPlayType('video/mp4')) return;
+        const showCover = () => {
+            play.hidden = false;
+            if (document.activeElement === video) play.focus({ preventScroll: true });
+            video.hidden = true;
+        };
+        video.addEventListener('ended', showCover);
+        play.addEventListener('click', event => {
+            if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || video.error) return;
+            event.preventDefault();
+            if (!video.src) video.src = play.href;
+            play.hidden = true;
+            video.hidden = false;
+            video.focus({ preventScroll: true });
+            video.play().catch(showCover);
+        });
+        video.addEventListener('error', showCover);
+    });
     const group = document.querySelector('.project-filters');
     if (!group) return;
     group.hidden = false;

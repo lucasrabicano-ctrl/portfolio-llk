@@ -22,6 +22,7 @@ A economia de tempo é uma simulação editável, e o protocolo de LLM é demons
 - [Imobiliária San Martins](https://imobmartins.vercel.app/)
 - [FIT Global, case da plataforma de ensino de Rudy Daniel](https://lucasluk.vercel.app/projetos/fit-global)
 - [Golden Brasil](https://goldenbrasil.com.br/novo/)
+- [ZEROVCX, portfólio de fotografia e direção audiovisual de Victor Santos](https://zerovcx.vercel.app/)
 - [Guímel Roeher](https://guimelroeher.vercel.app/)
 
 ## Executar localmente
